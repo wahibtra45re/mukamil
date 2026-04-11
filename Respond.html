@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Hilwa Gift | Luxury Floral & Sweet Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --accent: #b56576; 
+            --accent-light: #e5989b;
+            --bg: #fdf8f8;
+            --card-bg: #ffffff;
+            --text-main: #2d3142;
+            --text-sub: #6d728a;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background: var(--bg); color: var(--text-main); line-height: 1.6; }
+
+        /* --- Luxury Header --- */
+        header { 
+            position: fixed; width: 100%; top: 0; z-index: 2000; padding: 12px 6%;
+            background: var(--glass); backdrop-filter: blur(15px);
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 4px 20px rgba(181, 101, 118, 0.08);
+        }
+        .brand { font-family: 'Playfair Display', serif; color: var(--accent); font-size: 1.4rem; font-weight: 600; font-style: italic; }
+        
+        /* --- Mobile-First Nav --- */
+        nav { position: fixed; bottom: 20px; left: 5%; right: 5%; background: var(--text-main); border-radius: 25px; display: flex; justify-content: space-around; padding: 12px; z-index: 2000; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+        nav a { color: #fff; text-decoration: none; font-size: 0.7rem; font-weight: 600; text-transform: uppercase; opacity: 0.6; transition: 0.3s; cursor: pointer; }
+        nav a.active { opacity: 1; color: var(--accent-light); }
+
+        .view { display: none; padding: 90px 6% 120px; animation: slideUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .view.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Welcome Card --- */
+        .welcome-card { background: var(--card-bg); padding: 25px; border-radius: 25px; margin-bottom: 25px; border-left: 5px solid var(--accent); box-shadow: 0 10px 25px rgba(181, 101, 118, 0.05); }
+
+        /* --- Grid --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; }
+        .card { background: var(--card-bg); border-radius: 24px; padding: 8px; position: relative; transition: 0.3s; border: 1px solid rgba(181, 101, 118, 0.1); }
+        .img-container { width: 100%; aspect-ratio: 1/1.1; border-radius: 18px; overflow: hidden; margin-bottom: 10px; }
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+        .card-price { color: var(--accent); font-weight: 700; font-size: 0.9rem; }
+
+        /* --- Modal --- */
+        .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 3000; display: none; align-items: flex-end; justify-content: center; backdrop-filter: blur(4px); }
+        .modal-content { background: var(--card-bg); width: 100%; max-width: 500px; border-radius: 30px 30px 0 0; padding: 30px; animation: sheetUp 0.4s ease-out; position: relative; }
+        @keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        
+        .spec-row { display: flex; gap: 10px; margin: 15px 0; overflow-x: auto; }
+        .spec { background: var(--bg); padding: 8px 15px; border-radius: 12px; font-size: 0.75rem; border: 1px solid var(--accent-light); }
+
+        /* --- Forms --- */
+        .input-group { margin-bottom: 15px; text-align: left; }
+        .input-group label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 5px; color: var(--accent); }
+        input, textarea { width: 100%; padding: 14px; border-radius: 15px; border: 1.5px solid #eee; outline: none; }
+        input:focus { border-color: var(--accent); }
+
+        .btn-primary { width: 100%; padding: 16px; background: var(--accent); color: white; border: none; border-radius: 18px; font-weight: 700; cursor: pointer; box-shadow: 0 8px 20px rgba(181, 101, 118, 0.2); }
+        
+        footer { padding: 20px; text-align: center; font-size: 0.75rem; color: var(--text-sub); }
+        .cart-dot { background: var(--accent); color: white; padding: 2px 6px; border-radius: 10px; font-size: 0.6rem; margin-left: 4px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="brand">Hilwa Gift</div>
+    <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-sub);">ADDIS ABABA 🇪🇹</div>
+</header>
+
+<nav>
+    <a onclick="showView('home')" id="n-home" class="active">Home</a>
+    <a onclick="showView('orders')" id="n-orders">Order<span id="dot" class="cart-dot" style="display:none">0</span></a>
+    <a onclick="showView('about')" id="n-about">About</a>
+    <a onclick="showView('contact')" id="n-contact">Contact</a>
+</nav>
+
+<div id="home" class="view active">
+    <div class="welcome-card">
+        <h3 style="color: var(--accent); margin-bottom: 10px; font-family: 'Playfair Display';">Hilwa Gift 🌸</h3>
+        <p style="font-size: 1rem; line-height: 1.8; color: var(--text-main); font-weight: 500;">
+            ወዳጅ ዘመዶን <strong>surprised</strong> ለማድረግ መቸገር ድሮ ቀረ <strong>Hilwa_gift</strong> አለንላቹ 
+        </p>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 15px; font-size: 0.85rem; color: var(--text-sub);">
+            <span>✨ ለ ሽምግልና</span>
+            <span>✨ ለ ሰርግ</span>
+            <span>✨ ለ ልደት</span>
+            <span>✨ ለ ምርቃት</span>
+        </div>
+        <p style="font-size: 0.9rem; font-weight: 700; color: var(--accent); margin-top: 15px;">
+            እንዲሁም ለሚፈልጉት ወዳጆ ስጦታ ለመስጠት ወደኛ ጎራ ማለት ብቻ በቂ ነው!
+        </p>
+    </div>
+
+    <h2 style="font-family:'Playfair Display'; font-size: 1.6rem; margin-bottom: 20px;">Fresh Collections</h2>
+    <div class="grid" id="pGrid"></div>
+</div>
+
+<div id="orders" class="view">
+    <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+        <h2 style="font-family:'Playfair Display'; margin-bottom: 25px;">Finalize Your Gift</h2>
+        <div id="cartItems" style="margin-bottom: 20px;"></div>
+        
+        <div class="input-group">
+            <label>NAME / ስም</label>
+            <input type="text" id="uName" placeholder="Recipient or Your Name">
+        </div>
+        <div class="input-group">
+            <label>PHONE OR USERNAME / ስልክ ቁጥር</label>
+            <input type="text" id="uPhone" placeholder="09... or @TelegramID">
+        </div>
+        <div class="input-group">
+            <label>DELIVERY ADDRESS / አድራሻ</label>
+            <textarea id="uAddr" rows="3" placeholder="Where should we deliver?"></textarea>
+        </div>
+
+        <div style="background: white; padding: 20px; border-radius: 20px; margin-bottom: 20px;">
+            <p style="font-size: 0.8rem; color: var(--text-sub);">Total</p>
+            <h1 style="color: var(--accent);"><span id="totalDisplay">0</span> ETB</h1>
+        </div>
+
+        <button class="btn-primary" onclick="sendOrder()">Send Order via Telegram</button>
+    </div>
+</div>
+
+<div id="about" class="view">
+    <div style="background: white; padding: 30px; border-radius: 30px; text-align: center;">
+        <h2 style="font-family:'Playfair Display'; color: var(--accent);">Our Story</h2>
+        <p style="margin-top: 15px;">Hilwa Gift brings luxury floristry and sweet surprises to Ethiopia, focusing on quality designs and emotional surprises.</p>
+    </div>
+</div>
+
+<div id="contact" class="view">
+    <div style="text-align: center;">
+        <h2 style="font-family:'Playfair Display'; margin-bottom: 20px;">Contact Us</h2>
+        <button class="btn-primary" onclick="window.open('https://t.me/ummu_kholsum')">Chat with Admin</button>
+    </div>
+</div>
+
+<div class="modal" id="pModal" onclick="if(event.target == this) closeModal()">
+    <div class="modal-content">
+        <div style="width: 40px; height: 5px; background: #eee; border-radius: 10px; margin: -15px auto 20px;"></div>
+        <img id="mImg" style="width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 20px; margin-bottom: 20px;">
+        <h2 id="mName" style="font-family:'Playfair Display';"></h2>
+        
+        <div class="spec-row">
+            <span class="spec" id="mColor"></span>
+            <span class="spec" id="mSize"></span>
+        </div>
+
+        <p id="mAbout" style="color: var(--text-sub); font-size: 0.9rem; margin-bottom: 25px;"></p>
+        
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <div style="display: flex; align-items: center; background: var(--bg); border-radius: 15px; padding: 5px;">
+                <button onclick="updateQty(-1)" style="border:none; background:none; font-size: 1.5rem; padding: 10px;">-</button>
+                <span id="mQty" style="font-weight: 700; width: 30px; text-align: center;">1</span>
+                <button onclick="updateQty(1)" style="border:none; background:none; font-size: 1.5rem; padding: 10px;">+</button>
+            </div>
+            <button class="btn-primary" id="mAddBtn" style="margin-top: 0;">Add to Cart</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+    Developed by Imran_Tra
+</footer>
+
+<script>
+    const products = [
+        {id:1, name:"Classic Ribbon Red", price:450, color:"Velvet Red", size:"18 Satin Roses", img:"12a.jpg", desc:"Handcrafted satin roses wrapped in luxury black and gold paper."},
+        {id:2, name:"Melody Sweet Harmony", price:800, color:"Black/Gold wrappers", size:"35+ Chocolates", img:"13a.jpg", desc:"A stunning heart-shaped arrangement of premium Melody chocolates."},
+        {id:3, name:"Midnight Purple Dream", price:210, color:"Royal Purple", size:"24 Satin Roses", img:"14a.jpg", desc:"Rich purple satin roses in a clean white geometric wrap."},
+        {id:4, name:"Golden Rocher & White", price:300, color:"Gold/Cream", size:"15 Truffles + 3 Roses", img:"15a.jpg", desc:"Premium Ferrero Rocher truffles paired with elegant soap roses and gold butterflies."},
+        {id:5, name:"Sweetheart Duet", price:1900, color:"Red/Cream", size:"18 Satin Roses", img:"16a.jpg", desc:"A perfect mix of red and cream satin roses in a vibrant red wrap."},
+        {id:6, name:"Sparkle Pink Butterfly", price:120, color:"Glitter Pink", size:"12 Shimmer Roses", img:"17a.jpg", desc:"Shimmering glitter pink soap roses decorated with a rose gold butterfly."},
+        {id:7, name:"Blush Satin Elegance", price:145, color:"Blush Pink", size:"15 Satin Roses", img:"18a.jpg", desc:"Soft blush pink satin roses with a premium gold-edged wrap."},
+        {id:8, name:"Simply Pink Petals", price:110, color:"Soft Pink", size:"12 Satin Roses", img:"19a.jpg", desc:"Elegant soft pink satin roses in a minimal matching wrap."},
+        {id:9, name:"'Love of My Life'", price:220, color:"Baby Pink", size:"18 Roses + Tiara", img:"20a.jpg", desc:"A regal baby pink satin rose bouquet featuring a crystal crown and personalized ribbon."},
+        {id:10, name:"Glowing Petal Parade", price:190, color:"Hot Pink", size:"15 Star Roses + LED", img:"21a.jpg", desc:"Unique hot pink star-shaped roses featuring embedded LED lights for a magical glow."},
+        {id:11, name:"Luminous Pink Aura", price:180, color:"Soft Pink", size:"12 Satin Roses + LED", img:"22a.jpg", desc:"Soft pink satin roses in a lit translucent wrap, adorned with pearls and LED lights."}
+    ];
+
+    let cart = [];
+    let curQty = 1;
+
+    function showView(id) {
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('n-'+id).classList.add('active');
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function renderProducts() {
+        document.getElementById('pGrid').innerHTML = products.map(p => `
+            <div class="card" onclick="openProduct(${p.id})">
+                <div class="img-container"><img src="${p.img}"></div>
+                <div style="font-weight:700; font-size:0.85rem;">${p.name}</div>
+                <div class="card-price">${p.price.toLocaleString()} ETB</div>
+            </div>
+        `).join('');
+    }
+
+    function openProduct(id) {
+        const p = products.find(x => x.id === id);
+        curQty = 1;
+        document.getElementById('mImg').src = p.img;
+        document.getElementById('mName').innerText = p.name;
+        document.getElementById('mAbout').innerText = p.desc;
+        document.getElementById('mColor').innerText = "Color: " + p.color;
+        document.getElementById('mSize').innerText = "Items: " + p.size;
+        document.getElementById('mQty').innerText = curQty;
+        document.getElementById('mAddBtn').onclick = () => addToCart(p);
+        document.getElementById('pModal').style.display = 'flex';
+    }
+
+    function closeModal() { document.getElementById('pModal').style.display = 'none'; }
+    function updateQty(v) { curQty = Math.max(1, curQty + v); document.getElementById('mQty').innerText = curQty; }
+
+    function addToCart(p) {
+        cart.push({...p, qty: curQty});
+        updateCartUI();
+        closeModal();
+    }
+
+    function updateCartUI() {
+        const dot = document.getElementById('dot');
+        dot.style.display = cart.length ? 'inline-block' : 'none';
+        dot.innerText = cart.length;
+        let total = 0;
+        document.getElementById('cartItems').innerHTML = cart.map(item => {
+            total += (item.price * item.qty);
+            return `<div style="display:flex; align-items:center; gap:15px; margin-bottom:10px; text-align:left;">
+                <img src="${item.img}" style="width:40px; height:40px; border-radius:8px; object-fit:cover;">
+                <div style="flex:1;"><p style="font-weight:700; font-size:0.8rem;">${item.name} x${item.qty}</p></div>
+                <div style="font-weight:700;">${item.price * item.qty} ETB</div>
+            </div>`;
+        }).join('');
+        document.getElementById('totalDisplay').innerText = total.toLocaleString();
+    }
+
+    function sendOrder() {
+        const name = document.getElementById('uName').value;
+        const phone = document.getElementById('uPhone').value;
+        const addr = document.getElementById('uAddr').value;
+        if(!name || !phone || cart.length === 0) return alert("Please fill in details!");
+        const orderText = cart.map(i => `• ${i.name} (x${i.qty})`).join('%0A');
+        const text = `🌹 *NEW HILWA GIFT ORDER*%0A%0A👤 *Name:* ${name}%0A📞 *Contact:* ${phone}%0A📍 *Address:* ${addr}%0A%0A🛍️ *Items:*%0A${orderText}%0A%0A💰 *Total:* ${document.getElementById('totalDisplay').innerText} ETB`;
+        window.open(`https://t.me/ummu_kholsum?text=${text}`, '_blank');
+    }
+
+    renderProducts();
+</script>
+</body>
+</html>
